@@ -15,7 +15,7 @@ Accepted upstream baseline: `7521bb193677b1f4208bc0558710093bff0e123b` (fetched
   arguments, and returns failure exits rather than silent success.
 - JXA shell compatibility and `--json`/`list` CLI behavior survive reconciliation;
   source sync, publication, installation, and runtime activation are separate
-  stages requiring separate authorization and proof.
+  stages, each with its own proof.
 
 ## Maintenance units
 
@@ -37,17 +37,17 @@ gap remains a source-sync blocker, as specified in Update and its unit.
 Every run resolves upstream's live default branch before fetching it, then fetches
 `origin` and `upstream` separately, reconciles `main` onto latest
 `upstream/$UPSTREAM_DEFAULT`, preserves only recorded active patches, and runs the
-listed proof plus `make -n install` before authorized publication. For CONTACTS-001,
+listed proof plus `make -n install` before publication. For CONTACTS-001,
 the missing isolated behavioral fixture blocks source-sync success (not merely
 publication) until the required mock acceptance procedure passes. Update this
 register with any patch addition/change/retirement; missing or stale coverage blocks
 publication. Immediately before `Updated` or `Already current`, resolve and fetch
 upstream's live default branch again and require zero upstream-only commits; otherwise
-report `Blocked` with exact failed stage, refs, and evidence. Publish to `origin` or
-report that concrete blocker.
+Resolve conflicts with a recorded patch in the fork PR, keeping upstream behavior plus the patch's intent and adding or keeping its regression test. Fix failing gates and retry under the normal reviewed path, never weakening a test or gate. Publish to `origin`, then run
+the repository install path and verify the installed command. Escalate to Brian only when a patch's intent cannot be preserved, the same fix fails twice, rollback fires twice, or the change crosses money, credentials, production-customer systems, or routing outside this contract.
 
 ## Verify
 
-A fresh final fetch must show zero upstream-only commits; after authorized
-publication local `main` and `origin/main` must have identical SHAs. Installed or
-runtime proof is required only when separately authorized.
+A fresh final fetch must show zero upstream-only commits; after publication local
+`main` and `origin/main` must have identical SHAs. After installation, prove the
+installed command runs the published source.
