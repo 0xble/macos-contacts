@@ -42,7 +42,7 @@ the missing isolated behavioral fixture blocks source-sync success (not merely
 publication) until the required mock acceptance procedure passes. Update this
 register with any patch addition/change/retirement; missing or stale coverage blocks
 publication. Immediately before `Updated` or `Already current`, resolve and fetch
-upstream's live default branch again and require zero upstream-only commits; otherwise
+upstream's live default branch again and require zero upstream-only commits; otherwise fix and retry.
 Resolve conflicts with a recorded patch in the fork PR, keeping upstream behavior plus the patch's intent and adding or keeping its regression test. Fix failing gates and retry under the normal reviewed path, never weakening a test or gate. Publish to `origin`, then run
 the repository install path and verify the installed command. Escalate to Brian only when a patch's intent cannot be preserved, the same fix fails twice, rollback fires twice, or the change crosses money, credentials, production-customer systems, or routing outside this contract.
 
